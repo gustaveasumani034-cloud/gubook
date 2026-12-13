@@ -3,76 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GUBOOK - Partout dans le Monde</title>
+<title>GUBOOK</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f0f2f5;color:#111}
-header{background:#1877f2;color:#fff;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
-header h1{font-size:28px;letter-spacing:1px;cursor:pointer}
-header input{padding:9px 12px;border-radius:20px;border:none;width:38%;outline:none}
-header button{background:#fff;color:#1877f2;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.wrap{max-width:980px;margin:auto;padding:12px}
-.card{background:#fff;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+body{background:#f0f2f5}
+body.dark{background:#18191a;color:#fff}
+.top{background:#1877f2;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.top h1{font-size:30px;font-weight:900;letter-spacing:1px;cursor:pointer}
+.topIcons{display:flex;gap:8px}
+.topIcons button{width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.25);color:#fff;font-size:20px;cursor:pointer}
+.nav{background:#fff;display:flex;justify-content:space-around;padding:8px 0;border-bottom:1px solid #ddd;position:sticky;top:60px;z-index:99}
+.dark .nav{background:#242526}
+.nav button{border:none;background:none;font-size:26px;cursor:pointer;position:relative;padding:5px 15px}
+.nav button.active{border-bottom:3px solid #1877f2}
+.badge{position:absolute;top:-2px;right:2px;background:red;color:#fff;font-size:11px;padding:2px 6px;border-radius:20px}
+.wrap{max-width:600px;margin:auto;padding:10px}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.dark .card{background:#242526}
 .center{text-align:center}
 .logo{font-size:52px;color:#1877f2;font-weight:900}
-.sub{color:#555;margin:8px 0 14px}
-.flags span{display:inline-block;background:#eef4ff;color:#1877f2;padding:6px 10px;border-radius:20px;margin:3px;font-size:13px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;outline:none;font-size:15px}
-.btn{background:#1877f2;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%;font-size:16px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:20px;margin:6px 0;outline:none;font-size:15px}
+.btn{background:#1877f2;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
 .btn2{background:#42b72a;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
-.btnGrey{background:#e4e6eb;color:#111;border:none;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
+.btnGrey{background:#e4e6eb;border:none;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
 .flex{display:flex;gap:10px;align-items:center}
 .avatar{width:48px;height:48px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;flex-shrink:0}
-.storyRow{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px}
-.story{min-width:105px;height:160px;border-radius:12px;background:linear-gradient(#1877f2,#42b72a);color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
-.postHead{display:flex;gap:10px;align-items:center;margin-bottom:10px}
-.postImg{width:100%;border-radius:10px;margin:8px 0}
-.actions{display:flex;justify-content:space-between;border-top:1px solid #eee;padding-top:10px;margin-top:8px}
+.composer{display:flex;gap:10px;align-items:center}
+.composer input{flex:1;background:#f0f2f5;border:none}
+.storyRow{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.story{min-width:115px;height:190px;border-radius:14px;position:relative;overflow:hidden;cursor:pointer;color:#fff;flex-shrink:0;background-size:cover;background-position:center}
+.story .shade{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.75))}
+.story .txt{position:absolute;bottom:10px;left:10px;right:10px;font-weight:bold}
+.story .plus{position:absolute;bottom:55px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;background:#1877f2;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+.postHead{display:flex;gap:10px;align-items:center}
+.actions{display:flex;justify-content:space-between;border-top:1px solid #eee;padding-top:10px;margin-top:10px}
 .actions button{border:none;background:#f0f2f5;padding:9px;border-radius:20px;cursor:pointer;flex:1;margin:0 3px;font-weight:bold}
 .actions button.active{background:#dbeafe;color:#1877f2}
-.menu{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.menu button{border:none;background:#fff;padding:10px 14px;border-radius:20px;cursor:pointer;font-weight:bold;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.menu button.active{background:#1877f2;color:#fff}
 .hidden{display:none!important}
-.badge{background:#ff3b30;color:#fff;font-size:11px;padding:2px 6px;border-radius:20px}
-.coin{background:#fff3cd;border:1px solid #ffd60a;padding:10px;border-radius:10px;text-align:center;font-weight:bold}
-.small{font-size:13px;color:#666}
-.notif{padding:10px;border-bottom:1px solid #eee;cursor:pointer}
-.notif:hover{background:#f5f7ff}
-.popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:100;padding:15px}
-.popupBox{background:#fff;width:100%;max-width:420px;border-radius:16px;padding:20px;text-align:center}
-.dark{background:#18191a;color:#eee}
-.dark .card{background:#242526;color:#eee}
-.dark input,.dark select,.dark textarea{background:#3a3b3c;color:#fff;border-color:#555}
-.dark .menu button{background:#3a3b3c;color:#fff}
-.dark .actions button{background:#3a3b3c;color:#fff}
+.coin{background:#fff3cd;padding:10px;border-radius:10px;text-align:center;font-weight:bold}
+.small{font-size:13px;color:#888}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:200;padding:15px}
+.popupBox{background:#fff;width:100%;max-width:420px;border-radius:16px;padding:20px;text-align:center;color:#111}
 </style>
 </head>
 <body>
 
-<header>
+<!-- BARRE DU HAUT COMME FACEBOOK -->
+<div class="top" id="topBar">
 <h1 onclick="showPage('feed')">GUBOOK</h1>
-<input id="searchTop" placeholder="🔍 Rechercher sur GUBOOK..." oninput="searchPosts(this.value)">
-<button onclick="toggleDark()">🌙 / ☀️</button>
-</header>
+<div class="topIcons">
+<button onclick="showComposer()" title="Créer">+</button>
+<button onclick="focusSearch()" title="Rechercher">🔍</button>
+<button onclick="showPage('messages')" title="Messages">💬</button>
+<button onclick="toggleDark()" title="Mode sombre">🌙</button>
+</div>
+</div>
+
+<!-- BARRE DE NAVIGATION COMME FACEBOOK -->
+<div class="nav" id="navBar">
+<button class="active" onclick="showPage('feed')" id="nav-feed">🏠</button>
+<button onclick="showPage('friends')">👥</button>
+<button onclick="showPage('creator')">🎬</button>
+<button onclick="showPage('notifs')">🔔<span class="badge" id="notifCount">2</span></button>
+<button onclick="showPage('settings')">☰<span class="badge">8</span></button>
+</div>
 
 <div class="wrap">
 
 <!-- LOGIN -->
 <div id="page-login" class="card center">
 <div class="logo">GUBOOK</div>
-<p class="sub">🌍 Partout dans le Monde • Meilleur que Facebook</p>
-<div class="flags"><span>🇧🇮 Burundi</span><span>🇨🇩 Congo</span><span>🇫🇷 France</span><span>🇨🇦 Canada</span><span>🇺🇸 USA</span><span>🌍 Monde</span></div>
-<h2 style="margin:12px 0">Se connecter</h2>
+<p style="color:#666;margin:8px 0">🌍 Partout dans le Monde • Meilleur que Facebook</p>
+<p>🇧🇮 Burundi • 🇨🇩 Congo • 🇫🇷 France • 🇨🇦 Canada • 🇺🇸 USA • 🌍 Monde</p>
+<h2 style="margin:14px 0">Se connecter</h2>
 <input id="loginEmail" placeholder="Email ou numéro">
 <input id="loginPass" type="password" placeholder="Mot de passe">
 <button class="btn" onclick="login()">Se connecter</button>
-<p style="margin:10px 0" class="small">Pas encore de compte ?</p>
+<p style="margin:12px 0">Pas encore de compte ?</p>
 <button class="btn2" onclick="showPage('signup')">Créer un nouveau compte</button>
-<p class="small" style="margin-top:12px">🌐 Langue :
-<select id="langSelect" onchange="changeLang(this.value)" style="width:auto;display:inline-block;padding:6px">
-<option value="fr">Français</option><option value="en">English</option><option value="sw">Kiswahili</option><option value="rn">Kirundi</option><option value="ln">Lingala</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option>
-</select></p>
 </div>
 
 <!-- SIGNUP -->
@@ -86,123 +94,56 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 <button class="btnGrey" onclick="showPage('login')" style="margin-top:8px">J'ai déjà un compte</button>
 </div>
 
-<!-- FEED -->
+<!-- FEED COMME FACEBOOK -->
 <div id="page-feed" class="hidden">
-<div class="menu">
-<button class="active" onclick="showPage('feed')">🏠 Fil</button>
-<button onclick="showPage('friends')">👥 Amis</button>
-<button onclick="showPage('notifs')">🔔 Notifs <span class="badge" id="notifCount">3</span></button>
-<button onclick="showPage('messages')">💬 Messages</button>
-<button onclick="showPage('creator')">💰 Créateur</button>
-<button onclick="showPage('profile')">👤 Profil</button>
-<button onclick="showPage('settings')">⚙️ Paramètres</button>
-</div>
+<div class="card"><div class="coin">🪙 <span id="myCoins">0</span> Coins • 1000 Coins = 1 $ • 👥 <span id="myFollowers">0</span> abonnés • <span style="color:#1877f2;cursor:pointer" onclick="showPage('profile')">Voir mon profil</span></div></div>
 
+<!-- QUOI DE NEUF ? COMME FACEBOOK -->
 <div class="card">
-<div class="coin">🪙 Mes Coins : <span id="myCoins">0</span> Coins • 1000 Coins = 1 $ • <span id="myFollowers">0</span> abonnés</div>
+<div class="composer"><div class="avatar" id="feedAvatar">G</div><input id="postText" placeholder="Quoi de neuf ?"><span style="font-size:28px;cursor:pointer" onclick="addPhotoPost()">🖼️</span></div>
+<div class="flex" style="margin-top:12px"><button class="btn" onclick="publishPost()" style="flex:2">📝 Publier</button><button class="btnGrey" onclick="watchAndEarn()" style="flex:1">🎬 +10 Coins</button></div>
 </div>
 
+<!-- STORIES COMME FACEBOOK -->
 <div class="card">
 <div class="storyRow" id="stories"></div>
-</div>
-
-<div class="card">
-<div class="flex"><div class="avatar" id="feedAvatar">G</div><input id="postText" placeholder="Quoi de neuf ? Partage avec le monde..."></div>
-<div class="flex" style="margin-top:10px">
-<button class="btn" onclick="publishPost()" style="flex:2">📝 Publier</button>
-<button class="btnGrey" onclick="addPhotoPost()" style="flex:1">📷 Photo</button>
-<button class="btnGrey" onclick="watchAndEarn()" style="flex:1">🎬 Regarder +10 Coins</button>
-</div>
 </div>
 
 <div id="feedList"></div>
 </div>
 
-<!-- FRIENDS -->
-<div id="page-friends" class="hidden">
-<div class="menu"><button onclick="showPage('feed')">⬅ Retour</button></div>
-<div class="card"><h2>👥 Personnes que tu peux connaître</h2><p class="small">Appuie sur Suivre pour devenir ami.</p><div id="friendList"></div></div>
-</div>
-
-<!-- NOTIFS -->
-<div id="page-notifs" class="hidden">
-<div class="menu"><button onclick="showPage('feed')">⬅ Retour</button></div>
-<div class="card"><h2>🔔 Notifications</h2><div id="notifList"></div><button class="btnGrey" onclick="clearNotifs()">Tout marquer comme lu</button></div>
-</div>
-
-<!-- MESSAGES -->
-<div id="page-messages" class="hidden">
-<div class="menu"><button onclick="showPage('feed')">⬅ Retour</button></div>
-<div class="card"><h2>💬 Messages</h2><div id="msgList"></div><div class="flex"><input id="msgInput" placeholder="Écrire un message..."><button class="btn" onclick="sendMsg()" style="width:auto">Envoyer</button></div></div>
-</div>
-
-<!-- CREATOR -->
-<div id="page-creator" class="hidden">
-<div class="menu"><button onclick="showPage('feed')">⬅ Retour</button></div>
-<div class="card center"><h2>💰 Tableau Créateur</h2><p class="small">Gagne avec tes vidéos, tes photos et tes abonnés.</p>
-<p style="font-size:28px;font-weight:900;margin:10px 0"><span id="earnCoins">0</span> Coins = <span id="earnDollars">0.00</span> $</p>
-<p>Abonnés : <b id="earnFollowers">0</b> / 10 000 pour la monétisation</p>
-<div style="background:#eee;height:14px;border-radius:20px;overflow:hidden;margin:10px 0"><div id="earnBar" style="height:100%;width:0%;background:#42b72a"></div></div>
-<button class="btn" onclick="requestMoney()">💸 Demander un retrait (Airtel Money)</button>
-<button class="btnGrey" onclick="checkMonetization()" style="margin-top:8px">Vérifier ma monétisation</button>
-</div>
-<div class="card"><h3>Comment gagner ?</h3><p>• 1 vidéo regardée = 10 Coins<br>• 1 publication = 5 Coins<br>• 1 nouvel abonné = 20 Coins<br>• 1000 Coins = 1 $</p></div>
-</div>
-
-<!-- PROFILE -->
-<div id="page-profile" class="hidden">
-<div class="menu"><button onclick="showPage('feed')">⬅ Retour</button></div>
-<div class="card center"><div class="avatar" style="width:90px;height:90px;font-size:38px;margin:auto" id="profileAvatar">G</div>
-<h2 id="profileName" style="margin-top:10px">Invité</h2><p class="small" id="profileCountry">Burundi • Monde</p>
-<p><b id="profileFollowers">0</b> abonnés • <b id="profilePosts">0</b> publications • <b id="profileCoins">0</b> Coins</p>
-<button class="btn" onclick="followMe()">+ Suivre ce profil</button>
-<button class="btnGrey" onclick="logout()" style="margin-top:8px">Se déconnecter</button></div>
-</div>
-
-<!-- SETTINGS -->
-<div id="page-settings" class="hidden">
-<div class="menu"><button onclick="showPage('feed')">⬅ Retour</button></div>
-<div class="card"><h2>⚙️ Paramètres</h2>
-<label>Langue</label><select onchange="changeLang(this.value)"><option value="fr">Français</option><option value="en">English</option><option value="sw">Kiswahili</option><option value="rn">Kirundi</option><option value="ln">Lingala</option></select>
-<label>Mode économie (peu de données)</label><select id="ecoMode" onchange="saveSettings()"><option value="off">Désactivé</option><option value="on">Activé - Économise les données</option></select>
-<label>Mon nom</label><input id="setName" placeholder="Ton nom">
-<button class="btn" onclick="saveSettings()">Enregistrer</button>
-<p class="small" style="margin-top:10px">GUBOOK - Créé pour le monde entier. Burundi • Congo • France • Canada • USA</p></div>
-</div>
+<!-- AUTRES PAGES -->
+<div id="page-friends" class="hidden"><div class="card"><h2>👥 Amis</h2><div id="friendList"></div><button class="btnGrey" onclick="showPage('feed')">⬅ Retour au fil</button></div></div>
+<div id="page-notifs" class="hidden"><div class="card"><h2>🔔 Notifications</h2><div id="notifList"></div><button class="btnGrey" onclick="clearNotifs()">Tout marquer comme lu</button><button class="btnGrey" onclick="showPage('feed')" style="margin-top:8px">⬅ Retour</button></div></div>
+<div id="page-messages" class="hidden"><div class="card"><h2>💬 Messages</h2><div id="msgList"></div><div class="flex"><input id="msgInput" placeholder="Écrire un message..."><button class="btn" onclick="sendMsg()" style="width:auto">Envoyer</button></div><button class="btnGrey" onclick="showPage('feed')" style="margin-top:8px">⬅ Retour</button></div></div>
+<div id="page-creator" class="hidden"><div class="card center"><h2>💰 Tableau Créateur</h2><p style="font-size:28px;font-weight:900;margin:10px 0"><span id="earnCoins">0</span> Coins = <span id="earnDollars">0.00</span> $</p><p>Abonnés : <b id="earnFollowers">0</b> / 10 000</p><div style="background:#eee;height:14px;border-radius:20px;overflow:hidden;margin:10px 0"><div id="earnBar" style="height:100%;width:0%;background:#42b72a"></div></div><button class="btn" onclick="requestMoney()">💸 Demander un retrait (Airtel Money)</button><button class="btnGrey" onclick="checkMonetization()" style="margin-top:8px">Vérifier ma monétisation</button></div><div class="card"><h3>Comment gagner ?</h3><p>• 1 vidéo regardée = 10 Coins<br>• 1 publication = 5 Coins<br>• 1 abonné = 20 Coins<br>• 1000 Coins = 1 $</p></div></div>
+<div id="page-profile" class="hidden"><div class="card center"><div class="avatar" style="width:90px;height:90px;font-size:38px;margin:auto" id="profileAvatar">G</div><h2 id="profileName" style="margin-top:10px">Invité</h2><p class="small" id="profileCountry">Burundi • Monde</p><p><b id="profileFollowers">0</b> abonnés • <b id="profilePosts">0</b> publications • <b id="profileCoins">0</b> Coins</p><button class="btn" onclick="followMe()">+ Suivre ce profil</button><button class="btnGrey" onclick="logout()" style="margin-top:8px">Se déconnecter</button></div></div>
+<div id="page-settings" class="hidden"><div class="card"><h2>⚙️ Paramètres</h2><label>Langue</label><select onchange="changeLang(this.value)"><option value="fr">Français</option><option value="en">English</option><option value="sw">Kiswahili</option><option value="rn">Kirundi</option><option value="ln">Lingala</option></select><label>Mode économie</label><select id="ecoMode"><option value="off">Désactivé</option><option value="on">Activé</option></select><label>Mon nom</label><input id="setName" placeholder="Ton nom"><button class="btn" onclick="saveSettings()">Enregistrer</button><button class="btnGrey" onclick="showPage('feed')" style="margin-top:8px">⬅ Retour</button></div></div>
 
 </div>
 
-<!-- POPUP MONETISATION - CACHÉ AU DÉBUT -->
-<div id="moneyPopup" class="popup hidden">
-<div class="popupBox">
-<div style="font-size:50px">🎉💰</div>
-<h2>Félicitations !</h2>
-<p style="margin:10px 0">Tu as atteint <b>10 000 abonnés</b> sur GUBOOK !<br>GUBOOK t'invite à activer la <b>Monétisation</b>.</p>
-<button class="btn" onclick="acceptMoney()">✅ Accepter</button>
-<button class="btnGrey" onclick="closePopup()" style="margin-top:8px">Plus tard</button>
-</div>
-</div>
+<div id="moneyPopup" class="popup hidden"><div class="popupBox"><div style="font-size:50px">🎉💰</div><h2>Félicitations !</h2><p style="margin:10px 0">Tu as atteint <b>10 000 abonnés</b> sur GUBOOK !</p><button class="btn" onclick="acceptMoney()">✅ Accepter</button><button class="btnGrey" onclick="closePopup()" style="margin-top:8px">Plus tard</button></div></div>
 
 <script>
-let user = JSON.parse(localStorage.getItem('gubook_user')||'null');
-let coins = parseInt(localStorage.getItem('gubook_coins')||'0');
-let followers = parseInt(localStorage.getItem('gubook_followers')||'0');
-let posts = JSON.parse(localStorage.getItem('gubook_posts')||'[]');
-let myFriends = JSON.parse(localStorage.getItem('gubook_friends')||'[]');
-let myMsgs = JSON.parse(localStorage.getItem('gubook_msgs')||'[]');
-
-let demoPosts = [
-{name:'Aline • Bujumbura', time:'Il y a 5 min', text:'Bonjour le monde ! Bienvenue sur GUBOOK, meilleur que Facebook. Partagez, gagnez, grandissez ensemble ! 🌍', likes:124, comments:['Super !','Bravo GUBOOK 👏']},
-{name:'Jean • Kinshasa', time:'Il y a 20 min', text:'Je viens de publier ma première vidéo sur GUBOOK et j’ai déjà gagné des Coins ! 🪙 Qui veut suivre ?', likes:89, comments:['Moi !']},
-{name:'GUBOOK Officiel', time:'Il y a 1 h', text:'🎉 GUBOOK est en ligne dans le monde entier ! Burundi, Congo, France, Canada, USA. Crée ton compte, publie, gagne des Coins.', likes:512, comments:['Félicitations !','On est là !']}
+let user=JSON.parse(localStorage.getItem('gubook_user')||'null');
+let coins=parseInt(localStorage.getItem('gubook_coins')||'0');
+let followers=parseInt(localStorage.getItem('gubook_followers')||'0');
+let posts=JSON.parse(localStorage.getItem('gubook_posts')||'[]');
+let myFriends=JSON.parse(localStorage.getItem('gubook_friends')||'[]');
+let myMsgs=JSON.parse(localStorage.getItem('gubook_msgs')||'[]');
+let demoPosts=[
+{name:'Aline • Bujumbura',time:'Il y a 5 min',text:'Bonjour le monde ! Bienvenue sur GUBOOK, meilleur que Facebook. 🌍',likes:124,comments:['Super !','Bravo GUBOOK 👏'],img:'https://picsum.photos/600/350?random=11'},
+{name:'Jean • Kinshasa',time:'Il y a 20 min',text:'Je viens de publier ma première vidéo sur GUBOOK et j’ai déjà gagné des Coins ! 🪙',likes:89,comments:['Moi !'],img:'https://picsum.photos/600/350?random=12'},
+{name:'GUBOOK Officiel',time:'Il y a 1 h',text:'🎉 GUBOOK est en ligne dans le monde entier ! Burundi, Congo, France, Canada, USA.',likes:512,comments:['Félicitations !'],img:'https://picsum.photos/600/350?random=13'}
 ];
-
 function save(){localStorage.setItem('gubook_coins',coins);localStorage.setItem('gubook_followers',followers);localStorage.setItem('gubook_posts',JSON.stringify(posts));localStorage.setItem('gubook_friends',JSON.stringify(myFriends));localStorage.setItem('gubook_msgs',JSON.stringify(myMsgs));updateUI();}
 function showPage(p){
-['login','signup','feed','friends','notifs','messages','creator','profile','settings'].forEach(x=>{
-let el=document.getElementById('page-'+x); if(el) el.classList.add('hidden');
-});
-let target=document.getElementById('page-'+p); if(target) target.classList.remove('hidden');
+['login','signup','feed','friends','notifs','messages','creator','profile','settings'].forEach(x=>{let el=document.getElementById('page-'+x); if(el) el.classList.add('hidden');});
+let t=document.getElementById('page-'+p); if(t) t.classList.remove('hidden');
+// Afficher la barre du haut seulement quand on est connecté / dans le fil
+let showBar=(p!=='login'&&p!=='signup');
+document.getElementById('topBar').style.display=showBar?'flex':'none';
+document.getElementById('navBar').style.display=showBar?'flex':'none';
 window.scrollTo(0,0);
 if(p==='feed') renderFeed();
 if(p==='friends') renderFriends();
@@ -210,114 +151,51 @@ if(p==='notifs') renderNotifs();
 if(p==='messages') renderMsgs();
 if(p==='creator'||p==='profile') updateUI();
 }
-function signup(){
-let n=document.getElementById('suName').value.trim();
-let e=document.getElementById('suEmail').value.trim();
-let pw=document.getElementById('suPass').value.trim();
-let c=document.getElementById('suCountry').value;
-if(!n||!e||!pw){alert('Remplis ton nom, ton email/numéro et ton mot de passe.');return;}
-user={name:n,email:e,pass:pw,country:c};
-localStorage.setItem('gubook_user',JSON.stringify(user));
-alert('Bienvenue '+n+' ! Ton compte GUBOOK est créé.');
-showPage('feed'); updateUI();
-}
-function login(){
-let e=document.getElementById('loginEmail').value.trim();
-let pw=document.getElementById('loginPass').value.trim();
-if(user && e===user.email && pw===user.pass){alert('Bienvenue '+user.name+' !');showPage('feed');}
-else if(!user){alert('Pas encore de compte. Crée d’abord un compte, c’est gratuit.');showPage('signup');}
-else{alert('Email ou mot de passe incorrect. Essaie encore.');}
-}
-function logout(){localStorage.removeItem('gubook_user');user=null;alert('Tu es déconnecté. À bientôt sur GUBOOK !');showPage('login');}
-function publishPost(){
-let t=document.getElementById('postText').value.trim();
-if(!t){alert('Écris quelque chose avant de publier.');return;}
-posts.unshift({name:(user?user.name:'Moi'),time:'À l’instant',text:t,likes:0,comments:[]});
-document.getElementById('postText').value='';
-coins+=5; save(); alert('Publication publiée ! +5 Coins 🪙'); renderFeed();
-}
-function addPhotoPost(){
-let t=prompt('Que veux-tu écrire avec ta photo ?');
-if(t){posts.unshift({name:(user?user.name:'Moi'),time:'À l’instant',text:'📷 '+t,likes:0,comments:[]});coins+=5;save();renderFeed();}
-}
-function watchAndEarn(){coins+=10;save();alert('Merci d’avoir regardé ! +10 Coins 🪙. Total : '+coins+' Coins');}
+function signup(){let n=document.getElementById('suName').value.trim();let e=document.getElementById('suEmail').value.trim();let pw=document.getElementById('suPass').value.trim();let c=document.getElementById('suCountry').value;if(!n||!e||!pw){alert('Remplis ton nom, ton email/numéro et ton mot de passe.');return;}user={name:n,email:e,pass:pw,country:c};localStorage.setItem('gubook_user',JSON.stringify(user));alert('Bienvenue '+n+' ! Ton compte GUBOOK est créé.');showPage('feed');updateUI();}
+function login(){let e=document.getElementById('loginEmail').value.trim();let pw=document.getElementById('loginPass').value.trim();if(user&&e===user.email&&pw===user.pass){alert('Bienvenue '+user.name+' !');showPage('feed');}else if(!user){alert('Pas encore de compte. Crée d’abord un compte, c’est gratuit.');showPage('signup');}else{alert('Email ou mot de passe incorrect.');}}
+function logout(){localStorage.removeItem('gubook_user');user=null;alert('Tu es déconnecté. À bientôt !');showPage('login');}
+function showComposer(){showPage('feed');setTimeout(()=>{document.getElementById('postText').focus();},300);}
+function focusSearch(){showPage('feed');let v=prompt('Que cherches-tu sur GUBOOK ?'); if(v) searchPosts(v);}
+function publishPost(){let t=document.getElementById('postText').value.trim();if(!t){alert('Écris quelque chose avant de publier.');return;}posts.unshift({name:(user?user.name:'Moi'),time:'À l’instant',text:t,likes:0,comments:[],img:''});document.getElementById('postText').value='';coins+=5;save();alert('Publication publiée ! +5 Coins 🪙');renderFeed();}
+function addPhotoPost(){let t=prompt('Que veux-tu écrire avec ta photo ?');if(t){posts.unshift({name:(user?user.name:'Moi'),time:'À l’instant',text:'📷 '+t,likes:0,comments:[],img:'https://picsum.photos/600/350?random='+Math.floor(Math.random()*100)});coins+=5;save();renderFeed();}}
+function watchAndEarn(){coins+=10;save();alert('Merci d’avoir regardé ! +10 Coins 🪙. Total : '+coins);}
 function renderFeed(){
-let list=document.getElementById('feedList'); list.innerHTML='';
+let list=document.getElementById('feedList');list.innerHTML='';
 let all=[...posts,...demoPosts];
 all.forEach((p,i)=>{
-let div=document.createElement('div'); div.className='card';
-div.innerHTML='<div class="postHead"><div class="avatar">'+p.name.charAt(0)+'</div><div><b>'+p.name+'</b><div class="small">'+p.time+'</div></div></div><p>'+p.text+'</p><div class="actions"><button onclick="likePost('+i+',this)">👍 J’aime ('+p.likes+')</button><button onclick="commentPost('+i+')">💬 Commenter ('+p.comments.length+')</button><button onclick="sharePost()">↗️ Partager</button></div><div class="small" style="margin-top:8px">'+p.comments.map(c=>'• '+c).join('<br>')+'</div>';
+let div=document.createElement('div');div.className='card';
+div.innerHTML='<div class="postHead"><div class="avatar">'+p.name.charAt(0)+'</div><div><b>'+p.name+'</b><div class="small">'+p.time+'</div></div></div><p>'+p.text+'</p>'+(p.img?'<img src="'+p.img+'" style="width:100%;border-radius:10px;margin:8px 0">':'')+'<div class="actions"><button onclick="likePost('+i+',this)">👍 J’aime ('+p.likes+')</button><button onclick="commentPost('+i+')">💬 Commenter ('+p.comments.length+')</button><button onclick="sharePost()">↗️ Partager</button></div><div class="small" style="margin-top:8px">'+p.comments.map(c=>'• '+c).join('<br>')+'</div>';
 list.appendChild(div);
 });
-let st=document.getElementById('stories');
-st.innerHTML='<div class="story" onclick="addStory()"><span>+ Créer une story</span><b>'+(user?user.name:'Moi')+'</b></div><div class="story" onclick="viewStory(\'Aline\')"><span>🌍 Aline</span><b>Voir</b></div><div class="story" onclick="viewStory(\'Jean\')"><span>🎬 Jean</span><b>Voir</b></div><div class="story" onclick="viewStory(\'GUBOOK\')"><span>🎉 GUBOOK</span><b>Voir</b></div>';
+document.getElementById('stories').innerHTML=
+'<div class="story" style="background-image:url(https://picsum.photos/300/400?random=21)" onclick="addStory()"><div class="shade"></div><div class="plus">+</div><div class="txt">Créer une story</div></div>'+
+'<div class="story" style="background-image:url(https://picsum.photos/300/400?random=22)" onclick="viewStory(\'Toi\')"><div class="shade"></div><div class="txt">Votre story</div></div>'+
+'<div class="story" style="background-image:url(https://picsum.photos/300/400?random=23)" onclick="viewStory(\'Aline\')"><div class="shade"></div><div class="txt">Aline • Bujumbura</div></div>'+
+'<div class="story" style="background-image:url(https://picsum.photos/300/400?random=24)" onclick="viewStory(\'Jean\')"><div class="shade"></div><div class="txt">Jean • Kinshasa</div></div>';
 }
-function likePost(i,btn){let all=[...posts,...demoPosts]; if(i<posts.length){posts[i].likes++;}else{demoPosts[i-posts.length].likes++;} save(); renderFeed();}
-function commentPost(i){let c=prompt('Écris ton commentaire :'); if(!c) return; if(i<posts.length){posts[i].comments.push(c);}else{demoPosts[i-posts.length].comments.push(c);} save(); renderFeed();}
+function likePost(i,btn){if(i<posts.length){posts[i].likes++;}else{demoPosts[i-posts.length].likes++;}save();renderFeed();}
+function commentPost(i){let c=prompt('Écris ton commentaire :');if(!c)return;if(i<posts.length){posts[i].comments.push(c);}else{demoPosts[i-posts.length].comments.push(c);}save();renderFeed();}
 function sharePost(){alert('Lien copié ! Partage-le sur WhatsApp, TikTok et Facebook.');}
-function addStory(){let s=prompt('Que veux-tu mettre dans ta story ?'); if(s){alert('Ta story est publiée : '+s); coins+=5; save();}}
-function viewStory(n){alert('Story de '+n+' : Bonjour le monde sur GUBOOK ! 🌍'); coins+=2; save();}
-function searchPosts(v){
-if(!v){renderFeed();return;}
-let list=document.getElementById('feedList'); list.innerHTML='';
-let all=[...posts,...demoPosts].filter(p=>p.text.toLowerCase().includes(v.toLowerCase())||p.name.toLowerCase().includes(v.toLowerCase()));
-if(all.length===0) list.innerHTML='<div class="card">Aucun résultat pour "'+v+'". Essaie un autre mot.</div>';
-all.forEach(p=>{let d=document.createElement('div');d.className='card';d.innerHTML='<b>'+p.name+'</b><p>'+p.text+'</p>';list.appendChild(d);});
-}
-function renderFriends(){
-let names=['Aline - Bujumbura','Jean - Kinshasa','Sarah - Paris','David - Montréal','Mireille - Goma','Patrick - New York'];
-document.getElementById('friendList').innerHTML=names.map((n,i)=>'<div class="flex" style="justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee"><div class="flex"><div class="avatar">'+n.charAt(0)+'</div><b>'+n+'</b></div><button class="btn" style="width:auto" onclick="followFriend('+i+',this)">+ Suivre</button></div>').join('');
-}
-function followFriend(i,btn){if(myFriends.includes(i)){alert('Tu suis déjà cette personne.');return;} myFriends.push(i); followers+=1; btn.textContent='✓ Suivi'; btn.style.background='#42b72a'; save(); checkMonetization();}
-function followMe(){followers+=1;save();alert('Merci ! +1 abonné. Total : '+followers); checkMonetization();}
-function renderNotifs(){
-document.getElementById('notifList').innerHTML='<div class="notif">❤️ Aline a aimé ta publication</div><div class="notif">👥 Jean a commencé à te suivre</div><div class="notif">🎉 Bienvenue sur GUBOOK ! Crée ta première publication.</div>';
-}
+function addStory(){let s=prompt('Que veux-tu mettre dans ta story ?');if(s){alert('Ta story est publiée : '+s);coins+=5;save();}}
+function viewStory(n){alert('Story de '+n+' : Bonjour le monde sur GUBOOK ! 🌍');coins+=2;save();}
+function searchPosts(v){let list=document.getElementById('feedList');list.innerHTML='';let all=[...posts,...demoPosts].filter(p=>p.text.toLowerCase().includes(v.toLowerCase())||p.name.toLowerCase().includes(v.toLowerCase()));if(all.length===0)list.innerHTML='<div class="card">Aucun résultat pour "'+v+'".</div>';all.forEach(p=>{let d=document.createElement('div');d.className='card';d.innerHTML='<b>'+p.name+'</b><p>'+p.text+'</p>';list.appendChild(d);});}
+function renderFriends(){let names=['Aline - Bujumbura','Jean - Kinshasa','Sarah - Paris','David - Montréal','Mireille - Goma','Patrick - New York'];document.getElementById('friendList').innerHTML=names.map((n,i)=>'<div class="flex" style="justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee"><div class="flex"><div class="avatar">'+n.charAt(0)+'</div><b>'+n+'</b></div><button class="btn" style="width:auto" onclick="followFriend('+i+',this)">+ Suivre</button></div>').join('');}
+function followFriend(i,btn){if(myFriends.includes(i)){alert('Tu suis déjà cette personne.');return;}myFriends.push(i);followers+=1;btn.textContent='✓ Suivi';save();checkMonetization();}
+function followMe(){followers+=1;save();alert('Merci ! +1 abonné. Total : '+followers);checkMonetization();}
+function renderNotifs(){document.getElementById('notifList').innerHTML='<div style="padding:10px;border-bottom:1px solid #eee">❤️ Aline a aimé ta publication</div><div style="padding:10px;border-bottom:1px solid #eee">👥 Jean a commencé à te suivre</div><div style="padding:10px">🎉 Bienvenue sur GUBOOK !</div>';}
 function clearNotifs(){document.getElementById('notifCount').textContent='0';alert('Toutes les notifications sont lues.');}
-function renderMsgs(){
-document.getElementById('msgList').innerHTML=myMsgs.map(m=>'<div class="notif">'+m+'</div>').join('')||'<div class="notif">Aucun message. Écris le premier !</div>';
-}
-function sendMsg(){
-let v=document.getElementById('msgInput').value.trim(); if(!v){alert('Écris un message.');return;}
-myMsgs.push('Moi : '+v); document.getElementById('msgInput').value=''; save(); renderMsgs();
-}
-function updateUI(){
-document.getElementById('myCoins').textContent=coins;
-document.getElementById('myFollowers').textContent=followers;
-document.getElementById('earnCoins').textContent=coins;
-document.getElementById('earnDollars').textContent=(coins/1000).toFixed(2);
-document.getElementById('earnFollowers').textContent=followers;
-document.getElementById('earnBar').style.width=Math.min(100,followers/100)+'%';
-document.getElementById('profileFollowers').textContent=followers;
-document.getElementById('profilePosts').textContent=posts.length;
-document.getElementById('profileCoins').textContent=coins;
-let n=user?user.name:'Invité'; document.getElementById('profileName').textContent=n;
-document.getElementById('profileCountry').textContent=(user?user.country:'Burundi')+' • Monde';
-document.getElementById('profileAvatar').textContent=n.charAt(0);
-document.getElementById('feedAvatar').textContent=n.charAt(0);
-}
-function checkMonetization(){
-if(followers>=10000){document.getElementById('moneyPopup').classList.remove('hidden');}
-else{alert('Tu as '+followers+' / 10 000 abonnés. Continue à publier, tu y arrives !');}
-}
+function renderMsgs(){document.getElementById('msgList').innerHTML=myMsgs.map(m=>'<div style="padding:10px;border-bottom:1px solid #eee">'+m+'</div>').join('')||'<div style="padding:10px">Aucun message. Écris le premier !</div>';}
+function sendMsg(){let v=document.getElementById('msgInput').value.trim();if(!v){alert('Écris un message.');return;}myMsgs.push('Moi : '+v);document.getElementById('msgInput').value='';save();renderMsgs();}
+function updateUI(){document.getElementById('myCoins').textContent=coins;document.getElementById('myFollowers').textContent=followers;document.getElementById('earnCoins').textContent=coins;document.getElementById('earnDollars').textContent=(coins/1000).toFixed(2);document.getElementById('earnFollowers').textContent=followers;document.getElementById('earnBar').style.width=Math.min(100,followers/100)+'%';document.getElementById('profileFollowers').textContent=followers;document.getElementById('profilePosts').textContent=posts.length;document.getElementById('profileCoins').textContent=coins;let n=user?user.name:'Invité';document.getElementById('profileName').textContent=n;document.getElementById('profileCountry').textContent=(user?user.country:'Burundi')+' • Monde';document.getElementById('profileAvatar').textContent=n.charAt(0);document.getElementById('feedAvatar').textContent=n.charAt(0);}
+function checkMonetization(){if(followers>=10000){document.getElementById('moneyPopup').classList.remove('hidden');}else{alert('Tu as '+followers+' / 10 000 abonnés. Continue !');}}
 function closePopup(){document.getElementById('moneyPopup').classList.add('hidden');}
-function acceptMoney(){closePopup();alert('Félicitations ! Monétisation activée. Tu vas maintenant gagner avec GUBOOK. 💰');showPage('creator');}
-function requestMoney(){
-if(coins<1000){alert('Il te faut au moins 1000 Coins = 1 $ pour retirer. Tu as '+coins+' Coins. Continue à regarder et publier !');return;}
-alert('Demande de retrait envoyée ! '+ (coins/1000).toFixed(2) +' $ vont arriver sur ton Airtel Money.'); coins=0; save();
-}
-function saveSettings(){
-let n=document.getElementById('setName').value.trim(); if(n&&user){user.name=n;localStorage.setItem('gubook_user',JSON.stringify(user));}
-let eco=document.getElementById('ecoMode').value; if(eco==='on'){alert('Mode économie activé. GUBOOK va utiliser moins de données.');}else{alert('Paramètres enregistrés !');}
-updateUI();
-}
+function acceptMoney(){closePopup();alert('Monétisation activée ! 💰');showPage('creator');}
+function requestMoney(){if(coins<1000){alert('Il te faut 1000 Coins = 1 $. Tu as '+coins+' Coins.');return;}alert('Demande envoyée ! '+(coins/1000).toFixed(2)+' $ vers ton Airtel Money.');coins=0;save();}
+function saveSettings(){let n=document.getElementById('setName').value.trim();if(n&&user){user.name=n;localStorage.setItem('gubook_user',JSON.stringify(user));}alert('Paramètres enregistrés !');updateUI();}
 function toggleDark(){document.body.classList.toggle('dark');}
-function changeLang(v){
-let msgs={fr:'Langue changée en Français',en:'Language changed to English',sw:'Lugha imebadilishwa',rn:'Ururimi rwahindutse',ln:'Lokota ebaluki',es:'Idioma cambiado',pt:'Idioma alterado',ar:'تم تغيير اللغة'};
-alert(msgs[v]||msgs.fr);
-}
+function changeLang(v){alert('Langue changée !');}
 if(user){showPage('feed');}else{showPage('login');}
-updateUI(); renderFeed();
+updateUI();renderFeed();
 </script>
 </body>
 </html>
